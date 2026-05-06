@@ -1,5 +1,6 @@
 package pl.coderslab.reservationsystem.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import pl.coderslab.reservationsystem.entity.Review;
 import pl.coderslab.reservationsystem.repository.ReviewRepository;
@@ -27,7 +28,9 @@ public class ReviewController {
         return reviewService.getAccommodationReviews(id);
     }
 
+
     @PostMapping
+    @PreAuthorize("isAuthenticated()")
     public Review createReview(@RequestBody Review review) {
         return reviewService.save(review);
     }

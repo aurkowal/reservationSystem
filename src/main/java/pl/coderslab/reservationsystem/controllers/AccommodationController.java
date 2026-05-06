@@ -1,5 +1,6 @@
 package pl.coderslab.reservationsystem.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import pl.coderslab.reservationsystem.entity.Accommodation;
 import pl.coderslab.reservationsystem.service.AccommodationService;
@@ -26,6 +27,7 @@ public class AccommodationController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public Accommodation createAccommodation(@RequestBody Accommodation accommodation) {
         return accommodationService.save(accommodation);
     }
