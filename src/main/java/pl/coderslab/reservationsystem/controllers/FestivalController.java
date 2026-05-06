@@ -1,5 +1,6 @@
 package pl.coderslab.reservationsystem.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import pl.coderslab.reservationsystem.entity.Festival;
 import pl.coderslab.reservationsystem.service.FestivalService;
@@ -27,16 +28,19 @@ public class FestivalController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public Festival createFestival(@RequestBody Festival festival) {
         return festivalService.save(festival);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public Festival updateFestival(@PathVariable("id") Long id, @RequestBody Festival festival) {
         return festivalService.update(id, festival);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteFestival(@PathVariable("id") Long id) {
         festivalService.delete(id);
     }

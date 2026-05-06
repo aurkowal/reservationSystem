@@ -1,5 +1,6 @@
 package pl.coderslab.reservationsystem.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import pl.coderslab.reservationsystem.entity.Reservation;
 import pl.coderslab.reservationsystem.service.ReservationService;
@@ -8,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/reservations")
+@PreAuthorize("isAuthenticated()")
 public class ReservationController {
 
     private final ReservationService reservationService;
