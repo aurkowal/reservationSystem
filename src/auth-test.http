@@ -1,0 +1,54 @@
+### AUTORYZACJA (LOGIN)
+POST http://localhost:8080/api/v1/auth/authenticate
+Content-Type: application/json
+
+{
+  "username": "jan",
+  "password": "jan123"
+}
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+    client.global.set("refresh_token", response.body.refresh_token);
+%}
+
+###
+GET http://localhost:8080/festivals
+
+###
+GET http://localhost:8080/reservations/user/1
+Authorization: Bearer {{access_token}}
+
+
+### Refresh token
+POST http://localhost:8080/api/v1/auth/refresh-token
+Authorization: Bearer {{refresh_token}}
+
+
+### WYLOGOWANIE
+POST http://localhost:8080/api/v1/auth/logout
+Authorization: Bearer {{access_token}}
+
+### tworzenie festivalu
+POST http://localhost:8080/festivals
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Test Festival",
+  "city": "Warsaw"
+}
+
+### utworz rezerwacje
+POST http://localhost:8080/reservations
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "reservation_start": "2026-07-10",
+  "reservation_end": "2026-07-15",
+  "status": "NEW",
+  "user": { "id": 1 },
+  "accommodation": { "id": 2 }
+}
+
