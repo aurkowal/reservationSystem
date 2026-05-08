@@ -1,9 +1,11 @@
 package pl.coderslab.reservationsystem.controllers;
 
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import pl.coderslab.reservationsystem.entity.User;
 import pl.coderslab.reservationsystem.repository.UserRepository;
+import pl.coderslab.reservationsystem.security.CurrentUser;
 import pl.coderslab.reservationsystem.service.UserService;
 
 import java.util.List;
@@ -64,6 +66,34 @@ public class UserController {
     public String showUserInfo() {
         return "Jestem zalogowany jako user";
     }
+
+
+    @GetMapping("/me")
+    @PreAuthorize("isAuthenticated()")
+    public String me(@AuthenticationPrincipal Object principal) {
+
+        if (!(principal instanceof CurrentUser currentUser)) {
+            throw new IllegalStateException("Principal is not CurrentUser");
+        }
+
+        pl.coderslab.reservationsystem.entity.User user = currentUser.getUser();
+
+        return "Zalogowany jako: " + user.getUsername();
+    }
+
+
+    @GetMapping("/me-current")
+    public String me(@AuthenticationPrincipal CurrentUser currentUser) {
+
+        pl.coderslab.reservationsystem.entity.User user =
+                currentUser.getUser();
+
+        return user.toString();
+    }
+
+
+
+
 
 
 

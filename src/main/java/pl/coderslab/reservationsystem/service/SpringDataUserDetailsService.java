@@ -6,8 +6,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import pl.coderslab.reservationsystem.entity.User;
 import pl.coderslab.reservationsystem.repository.UserRepository;
+import pl.coderslab.reservationsystem.security.CurrentUser;
+
+import org.springframework.security.core.userdetails.User;
 
 import java.util.stream.Collectors;
 
@@ -20,20 +22,24 @@ public class SpringDataUserDetailsService implements UserDetailsService {
         this.userRepository = userRepository;
     }
 
+
     @Override
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
 
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() ->
-                        new UsernameNotFoundException("User not found: " + username));
+        pl.coderslab.reservationsystem.entity.User user =
+                userRepository.findByUsername(username)
+                        .orElseThrow(() ->
+                                new UsernameNotFoundException(username));
 
-        return new org.springframework.security.core.userdetails.User(
+        return new CurrentUser(
                 user.getUsername(),
                 user.getPassword(),
                 user.getRoles().stream()
                         .map(role -> new SimpleGrantedAuthority(role.getName()))
-                        .collect(Collectors.toSet())
+                        .toList(),
+                user
         );
     }
+
 }
